@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build output
+dist/
+build/
+**/dist/
+**/build/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# SQLite database files (schema + seed scripts are versioned instead)
+*.sqlite
+*.sqlite3
+*.db
+database/*.sqlite
+database/*.db
+
+# Logs
+*.log
+npm-debug.log*
+logs/
+
+# Test / coverage output
+coverage/
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp

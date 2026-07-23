@@ -1,0 +1,6 @@
+# AI Prompts — Design
+
+For each entry: prompt (text/summary), AI response summary, what was accepted,
+changed, rejected, and why.
+
+_TODO (Phase 2)_
