@@ -15,11 +15,11 @@ Traceable task list. Mark items done as they complete; keep aligned with `spec.m
 - [x] implementation-plan.md (finalize)
 
 ## Phase 2 — Design & contracts
-- [ ] design-notes.md
-- [ ] data-model.md
-- [ ] api-contract.md
-- [ ] ui-flow.md
-- [ ] test-strategy.md
+- [x] design-notes.md
+- [x] data-model.md
+- [x] api-contract.md
+- [x] ui-flow.md
+- [x] test-strategy.md
 
 ## Phase 3 — DB + backend
 - [ ] schema/migrations + seed data
