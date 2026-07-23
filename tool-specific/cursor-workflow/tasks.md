@@ -22,9 +22,9 @@ Traceable task list. Mark items done as they complete; keep aligned with `spec.m
 - [x] test-strategy.md
 
 ## Phase 3 — DB + backend
-- [ ] schema/migrations + seed data
-- [ ] Express API (tickets, comments, status, search/filter)
-- [ ] backend validation + error handling
+- [x] schema/migrations + seed data
+- [x] Express API (tickets, comments, status, search/filter)
+- [x] backend validation + error handling
 
 ## Phase 4 — Frontend Core UI
 - [ ] list + search/filter

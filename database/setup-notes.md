@@ -1,20 +1,36 @@
 # Database Setup Notes
 
-- **Database:** SQLite (file-based, local).
+- **Database:** SQLite (file-based, local) via `better-sqlite3`.
 - **Choice rationale:** zero external service to run, simplest reproducible local
   setup, satisfies the mandatory persistence requirement.
 
-## Planned artifacts (Phase 3)
+## Artifacts
 
-- `schema.sql` (or migration files) — table definitions for User, Ticket, Comment.
-- `seed.sql` (or a seed script) — sample users (with roles), tickets, and comments.
-- `.env.example` — environment variable placeholders (e.g. `DATABASE_URL`/`DB_PATH`).
+- `schema.sql` — table definitions for `users`, `tickets`, `comments`, with enum
+  `CHECK` constraints, foreign keys, and indexes.
+- `seed.js` — idempotent seed script (clears then inserts sample users, tickets,
+  comments).
+- Backend `.env.example` — `PORT`, `DB_PATH`, `CORS_ORIGIN` placeholders.
 
-## Run locally (to be finalized in Phase 6)
+## Run locally
 
-1. Install backend dependencies.
-2. Run the migration/initialization script to create the schema.
-3. Run the seed script to load sample data.
-4. Start the backend; the SQLite file persists data across restarts.
+From `src/backend/` (after `npm install`):
 
-> The database file itself is git-ignored; schema and seed scripts are versioned.
+```bash
+cp .env.example .env          # optional; sensible defaults are used otherwise
+npm run migrate               # creates the SQLite file + schema (idempotent)
+npm run seed                  # loads sample data
+npm run dev                   # starts the API on http://localhost:4000
+```
+
+- The database file defaults to `src/backend/data/support.sqlite` (git-ignored).
+- Schema uses `CREATE TABLE IF NOT EXISTS`, so `migrate` is safe to re-run.
+- Data persists across restarts (the file is reused); re-running `seed` resets it.
+
+## Verify
+
+```bash
+curl localhost:4000/api/health          # {"status":"ok"}
+curl localhost:4000/api/tickets         # seeded tickets
+curl "localhost:4000/api/tickets?status=Open&q=login"
+```
