@@ -10,9 +10,9 @@ Traceable task list. Mark items done as they complete; keep aligned with `spec.m
 - [x] Prompt-history logs
 
 ## Phase 1 — Requirements & acceptance
-- [ ] requirements-analysis.md
-- [ ] acceptance-criteria.md (finalize)
-- [ ] implementation-plan.md (finalize)
+- [x] requirements-analysis.md
+- [x] acceptance-criteria.md (finalize)
+- [x] implementation-plan.md (finalize)
 
 ## Phase 2 — Design & contracts
 - [ ] design-notes.md
