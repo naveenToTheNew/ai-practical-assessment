@@ -38,8 +38,8 @@ Traceable task list. Mark items done as they complete; keep aligned with `spec.m
 - [x] debugging-notes.md
 
 ## Phase 6 — Review + polish
-- [ ] code-review-notes.md + review-fixes.md
-- [ ] README hardening
+- [x] code-review-notes.md + review-fixes.md
+- [x] README hardening
 
 ## Phase 7 — Reflection & submission
 - [ ] reflection.md

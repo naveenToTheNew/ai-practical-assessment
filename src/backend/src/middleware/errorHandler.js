@@ -10,6 +10,13 @@ function errorHandler(err, req, res, next) {
     });
   }
 
+  // Malformed JSON body (thrown by express.json()) -> 400 rather than 500.
+  if (err && err.type === 'entity.parse.failed') {
+    return res.status(400).json({
+      error: { code: 'VALIDATION_ERROR', message: 'Request body is not valid JSON' },
+    });
+  }
+
   // Surface DB constraint failures as validation errors rather than 500s.
   if (err && typeof err.code === 'string' && err.code.startsWith('SQLITE_CONSTRAINT')) {
     return res.status(400).json({

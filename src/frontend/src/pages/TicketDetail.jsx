@@ -1,7 +1,7 @@
 import { useEffect, useState, useCallback } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { api, ApiError } from '../api/client.js';
-import { PRIORITIES, ALLOWED_TRANSITIONS, TRANSITION_LABELS } from '../constants.js';
+import { PRIORITIES, ALLOWED_TRANSITIONS, TRANSITION_LABELS, CURRENT_USER_ID } from '../constants.js';
 import {
   StatusBadge,
   PriorityBadge,
@@ -10,8 +10,6 @@ import {
   fieldErrors,
   userName,
 } from '../components/common.jsx';
-
-const CURRENT_USER_ID = 1;
 
 export default function TicketDetail() {
   const { id } = useParams();

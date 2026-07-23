@@ -40,6 +40,15 @@ describe('Create validation', () => {
       .send({ title: 'T', description: 'D', priority: 'Low', createdBy: users.u1, status: 'Closed' });
     expect(res.status).toBe(400);
   });
+
+  test('malformed JSON body -> 400 VALIDATION_ERROR (not 500)', async () => {
+    const res = await request(app)
+      .post('/api/tickets')
+      .set('Content-Type', 'application/json')
+      .send('{"title": "oops"'); // truncated / invalid JSON
+    expect(res.status).toBe(400);
+    expect(res.body.error.code).toBe('VALIDATION_ERROR');
+  });
 });
 
 describe('Search and filter', () => {

@@ -1,11 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { api, ApiError } from '../api/client.js';
-import { PRIORITIES } from '../constants.js';
+import { PRIORITIES, CURRENT_USER_ID } from '../constants.js';
 import { ErrorBanner, fieldErrors } from '../components/common.jsx';
-
-// Core has no auth; we simulate the "current user" as the creator.
-const CURRENT_USER_ID = 1;
 
 export default function CreateTicket() {
   const navigate = useNavigate();

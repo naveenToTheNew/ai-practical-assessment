@@ -10,15 +10,27 @@ search, and progress tickets through an enforced status lifecycle.
 Core in progress — backend API and React frontend are working end to end.
 Being built phase by phase; see `implementation-plan.md`.
 
-## Tech Stack (planned)
+## Tech Stack
 
-- **Frontend:** React (Vite)
-- **Backend:** Node.js + Express
+- **Frontend:** React (Vite) + React Router
+- **Backend:** Node.js + Express, `better-sqlite3`
 - **Database:** SQLite (file-based, local; schema + seed scripts versioned)
-- **Tests:** Integration tests for the ticket status state machine (mandatory tier)
+- **Tests:** Jest + supertest — integration tests for the ticket status state machine
+  (mandatory tier), plus unit and validation/search tests
 
 > Stack chosen as a sensible default for a JS assessment with the simplest local
 > database setup. Auth is out of scope for Core (optional Stretch).
+
+## Status Lifecycle (backend-enforced)
+
+```
+Open        -> In Progress | Cancelled
+In Progress -> Resolved | Cancelled
+Resolved    -> Closed
+```
+
+Invalid transitions are rejected by the API (`409 INVALID_TRANSITION`) and handled in
+the UI. `Closed` and `Cancelled` are terminal.
 
 ## Repository Layout
 
@@ -58,6 +70,31 @@ npm run dev               # app on http://localhost:5173 (proxies /api to :4000)
 
 Open http://localhost:5173. The Vite dev server proxies `/api` to the backend, so
 run the backend first.
+
+### 3. Tests
+
+```bash
+cd src/backend
+npm test                  # runs the Jest suite (root tests/ folder)
+```
+
+Tests run against an isolated in-memory SQLite database, so they don't touch dev data.
+Current status: **31 passing** (see `test-results.md`).
+
+## API Endpoints
+
+| Method | Path | Purpose |
+|--------|------|---------|
+| GET | `/api/users` | List seeded users |
+| GET | `/api/tickets` | List; `?q=` keyword search, `?status=` filter |
+| POST | `/api/tickets` | Create a ticket |
+| GET | `/api/tickets/:id` | Ticket detail |
+| PATCH | `/api/tickets/:id` | Update fields / reassign |
+| POST | `/api/tickets/:id/status` | Change status (state machine) |
+| GET | `/api/tickets/:id/comments` | List comments |
+| POST | `/api/tickets/:id/comments` | Add a comment |
+
+See `api-contract.md` for request/response shapes and validation rules.
 
 ## Lifecycle Artifacts
 
