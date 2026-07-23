@@ -42,6 +42,6 @@ Traceable task list. Mark items done as they complete; keep aligned with `spec.m
 - [x] README hardening
 
 ## Phase 7 — Reflection & submission
-- [ ] reflection.md
-- [ ] pr-description.md
-- [ ] final-ai-usage-summary.md
+- [x] reflection.md
+- [x] pr-description.md
+- [x] final-ai-usage-summary.md

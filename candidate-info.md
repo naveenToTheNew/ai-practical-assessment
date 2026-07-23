@@ -25,4 +25,15 @@ persisted in a database and survives restart.
 
 ## Setup Summary
 
-See `README.md` for full setup, migration, seed, and run instructions.
+See `README.md` for full setup, migration, seed, and run instructions. In short:
+
+```bash
+# Backend (API + DB)
+cd src/backend && npm install && npm run migrate && npm run seed && npm run dev
+# Frontend
+cd src/frontend && npm install && npm run dev   # http://localhost:5173
+# Tests
+cd src/backend && npm test                       # 31 passing
+```
+
+Repository: https://github.com/naveenToTheNew/ai-practical-assessment
