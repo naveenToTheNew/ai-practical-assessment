@@ -1,7 +1,7 @@
 # Candidate Information
 
 - **Name:** Naveen
-- **Role:** _TODO (e.g. SE / SSE / TL)_
+- **Role:** Senior Software Engineer
 - **Primary Technology Stack:** JavaScript / TypeScript — React + Node.js
 - **Primary AI Tool Used:** Cursor
 - **Project Option Selected:** Support Ticket Management System (Backend-heavy, Core)
