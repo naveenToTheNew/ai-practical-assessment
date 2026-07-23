@@ -33,9 +33,9 @@ Traceable task list. Mark items done as they complete; keep aligned with `spec.m
 - [x] error states
 
 ## Phase 5 — Tests + debugging
-- [ ] state-machine integration tests
-- [ ] test-results.md
-- [ ] debugging-notes.md
+- [x] state-machine integration tests
+- [x] test-results.md
+- [x] debugging-notes.md
 
 ## Phase 6 — Review + polish
 - [ ] code-review-notes.md + review-fixes.md
