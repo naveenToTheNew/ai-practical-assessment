@@ -7,7 +7,8 @@ search, and progress tickets through an enforced status lifecycle.
 
 ## Status
 
-Work in progress — being built phase by phase. See `implementation-plan.md`.
+Core in progress — backend API and React frontend are working end to end.
+Being built phase by phase; see `implementation-plan.md`.
 
 ## Tech Stack (planned)
 
@@ -32,16 +33,31 @@ Work in progress — being built phase by phase. See `implementation-plan.md`.
 
 ## Setup
 
-> Detailed setup, migration, seed, and run instructions will be completed in
-> Phase 6. Placeholder for now.
+Prerequisites: Node.js 18+ and npm.
+
+### 1. Backend (API + database)
 
 ```bash
-# Backend
-cd src/backend && npm install && npm run dev
-
-# Frontend
-cd src/frontend && npm install && npm run dev
+cd src/backend
+npm install
+cp .env.example .env      # optional; sensible defaults are used otherwise
+npm run migrate           # create the SQLite file + schema (idempotent)
+npm run seed              # load sample users, tickets, comments
+npm run dev               # API on http://localhost:4000
 ```
+
+Quick check: `curl http://localhost:4000/api/health` → `{"status":"ok"}`.
+
+### 2. Frontend (React app)
+
+```bash
+cd src/frontend
+npm install
+npm run dev               # app on http://localhost:5173 (proxies /api to :4000)
+```
+
+Open http://localhost:5173. The Vite dev server proxies `/api` to the backend, so
+run the backend first.
 
 ## Lifecycle Artifacts
 

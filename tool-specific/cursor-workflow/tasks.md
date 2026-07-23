@@ -27,10 +27,10 @@ Traceable task list. Mark items done as they complete; keep aligned with `spec.m
 - [x] backend validation + error handling
 
 ## Phase 4 — Frontend Core UI
-- [ ] list + search/filter
-- [ ] create ticket
-- [ ] detail + update/reassign + comments + status actions
-- [ ] error states
+- [x] list + search/filter
+- [x] create ticket
+- [x] detail + update/reassign + comments + status actions
+- [x] error states
 
 ## Phase 5 — Tests + debugging
 - [ ] state-machine integration tests

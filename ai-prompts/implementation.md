@@ -34,3 +34,34 @@ changed, rejected, and why.
   - invalid enum status → 400; missing create fields → 400 with field details;
   - add comment → 201; empty comment → 400; unknown ticket → 404;
   - search (`q`) and status filter return the expected subsets.
+
+## Phase 4 — Frontend Core UI (React + Vite)
+
+- **Prompt (summary):** Continue to Phase 4 — build the React frontend per `ui-flow.md`:
+  ticket list with search/filter, create form, and a detail view with status actions
+  and comments, all wired to the Phase 3 API with clear error states.
+- **Context provided:** `ui-flow.md`, `api-contract.md`, and the working backend
+  (error envelope with `VALIDATION_ERROR`/`INVALID_TRANSITION`/`NOT_FOUND`).
+- **AI response summary:** Scaffolded a Vite React app with `react-router-dom`; an
+  `api/client.js` fetch wrapper that throws a typed `ApiError` carrying the backend
+  envelope; three pages (TicketList, CreateTicket, TicketDetail); shared badge/error
+  components; and a stylesheet.
+- **Accepted:** Router-based three-page structure; a single API client that surfaces
+  field-level and transition errors.
+- **Changed / decided while implementing:**
+  - Used a Vite dev **proxy** (`/api` → `:4000`) so the frontend uses relative URLs and
+    avoids CORS friction in development.
+  - The detail page renders **only the allowed transition buttons** (mirroring the FSM
+    via `constants.js`) for good UX, but still surfaces a `409` banner if the backend
+    rejects — the backend stays the source of truth.
+  - Mapped `VALIDATION_ERROR.details` to **inline field errors**; other errors (incl.
+    `409 INVALID_TRANSITION`, network) show as a dismissible banner.
+  - Debounced the keyword search (250ms) to avoid a request per keystroke.
+  - Simulated the "current user" as a fixed seeded id (no auth in Core).
+- **Rejected:** A global state library — local component state is sufficient for Core.
+- **Validation performed:** `vite build` succeeds (40 modules); started backend + Vite
+  together and confirmed the dev proxy serves the app and returns seeded
+  tickets/users through `/api`. No linter errors.
+- **Note:** `npm audit` reports 2 advisories in frontend **dev** dependencies
+  (vite/esbuild chain); not fixing via `--force` to avoid breaking changes, and they do
+  not ship in the built app.
